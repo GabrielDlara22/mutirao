@@ -1,0 +1,14 @@
+name: 🐛 Bug
+description: Algo não está funcionando
+labels: [bug]
+body:
+  - type: textarea
+    attributes:
+      label: O que aconteceu?
+      description: Passos para reproduzir e o que você esperava
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Navegador e sistema
+      placeholder: Chrome 131, Windows 11

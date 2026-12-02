@@ -1,0 +1,9 @@
+name: ✨ Sugestão
+description: Ideia de nova funcionalidade
+labels: [enhancement]
+body:
+  - type: textarea
+    attributes:
+      label: Qual é a ideia?
+    validations:
+      required: true

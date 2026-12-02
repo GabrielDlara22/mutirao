@@ -1,0 +1,14 @@
+{
+  "name": "mutirao",
+  "version": "1.0.0",
+  "description": "Um orquestrador de contêineres no estilo Kubernetes, escrito do zero e simulado no navegador: scheduler, controladores, rolling update, autoscaler, autocura e kubectl. Zero dependências.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "start": "node scripts/serve.js",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=18" },
+  "keywords": ["kubernetes", "orchestration", "scheduler", "devops", "sre", "simulation", "infrastructure"]
+}

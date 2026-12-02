@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mutirão — um orquestrador de contêineres feito do zero</title>
+  <meta name="description" content="Um cluster no estilo Kubernetes simulado no navegador: scheduler, rolling update, autocura, autoscaler, caos e kubectl. Escrito do zero." />
+  <meta name="theme-color" content="#0a0e14" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="src/ui/style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <img src="icon.svg" alt="" width="34" height="34" />
+      <div><strong>Mutirão</strong><small>orquestrador de contêineres estilo Kubernetes · feito do zero · simulado no navegador</small></div>
+    </div>
+    <div class="kpis" id="kpis"></div>
+    <div class="clock">
+      <button class="icon" id="pause" title="Pausar / continuar (Espaço fora do terminal)">⏸</button>
+      <div class="speed" id="speed" role="radiogroup" aria-label="Velocidade da simulação">
+        <button data-speed="1" class="on">1×</button><button data-speed="2">2×</button><button data-speed="5">5×</button>
+      </div>
+      <span id="simtime">00:00</span>
+    </div>
+  </header>
+
+  <main class="grid">
+    <section class="panel cluster-panel">
+      <div class="panel-head">
+        <h2>🖥️ Cluster</h2>
+        <div class="traffic-ctl">
+          <span>🚦 tráfego</span>
+          <input type="range" id="rps" min="0" max="600" step="10" value="0" aria-label="Requisições por segundo" />
+          <output id="rps-out">0 req/s</output>
+          <button class="btn small" id="spike" title="Multiplica o tráfego por 4 durante 40s">📈 pico</button>
+        </div>
+      </div>
+      <div class="service" id="service"></div>
+      <div class="nodes" id="nodes"></div>
+      <div class="legend">
+        <span><i class="chip st-pending"></i>Pending</span>
+        <span><i class="chip st-creating"></i>ContainerCreating</span>
+        <span><i class="chip st-starting"></i>Running (aguardando readiness)</span>
+        <span><i class="chip st-ready" style="--h:150"></i>Pronto (cor = versão; brilho = carga)</span>
+        <span><i class="chip st-crash"></i>CrashLoopBackOff</span>
+        <span><i class="chip st-term"></i>Terminating</span>
+      </div>
+    </section>
+
+    <section class="panel side">
+      <nav class="tabs" role="tablist">
+        <button class="tab on" data-tab="term">⌨️ Terminal</button>
+        <button class="tab" data-tab="yaml">📄 manifesto.yaml</button>
+        <button class="tab" data-tab="charts">📈 Métricas</button>
+        <button class="tab" data-tab="events">📜 Eventos</button>
+      </nav>
+      <div class="tab-body term" data-body="term">
+        <pre id="out" aria-live="polite"></pre>
+        <form id="prompt" autocomplete="off">
+          <span>$</span><input id="cmd" spellcheck="false" autocapitalize="off" placeholder="kubectl get pods" aria-label="Comando" />
+        </form>
+      </div>
+      <div class="tab-body" data-body="yaml" hidden>
+        <textarea id="yaml" spellcheck="false" aria-label="Manifesto YAML"></textarea>
+        <div class="yaml-actions">
+          <button class="btn run" id="apply">▶ kubectl apply -f manifesto.yaml</button>
+          <span class="muted small">Edite a imagem, as réplicas, a estratégia… e aplique.</span>
+        </div>
+      </div>
+      <div class="tab-body charts" data-body="charts" hidden>
+        <figure><figcaption>Requisições por segundo <span class="k ok">● atendidas</span> <span class="k err">● com erro</span></figcaption><canvas id="c-rps"></canvas></figure>
+        <figure><figcaption>Latência média (ms)</figcaption><canvas id="c-lat"></canvas></figure>
+        <figure><figcaption>Réplicas <span class="k want">● desejadas</span> <span class="k ready">● prontas</span></figcaption><canvas id="c-rep"></canvas></figure>
+      </div>
+      <div class="tab-body events" data-body="events" hidden><div id="events"></div></div>
+    </section>
+
+    <section class="panel scenarios">
+      <div class="panel-head"><h2>🎬 Cenários</h2><span class="muted small">Clique e assista o cluster reagir. Os comandos aparecem no terminal.</span></div>
+      <div class="narration" id="narration"></div>
+      <div class="scenario-list" id="scenarios"></div>
+    </section>
+  </main>
+
+  <script type="module" src="src/ui/main.js"></script>
+</body>
+</html>
